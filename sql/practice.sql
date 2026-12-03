@@ -132,3 +132,10 @@ SELECT current_database(), current_schema();
 SELECT table_name
 FROM information_schema.tables
 WHERE table_schema = 'public';
+
+-- backend_app: 建立測試商品
+INSERT INTO "Product" ("name", "stock")
+VALUES ('Notebook', 10)
+ON CONFLICT ("name") DO NOTHING;
+
+SELECT * FROM "Product";
